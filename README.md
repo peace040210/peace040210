@@ -1,0 +1,21 @@
+## AI 应用开发 · 多智能体系统
+
+我用 Python 和 FastAPI 构建多智能体应用，关注意图识别、检索增强生成（RAG）和工具调用的可靠性。
+
+### [栖步 · Personal Health Agent](https://github.com/peace040210/personal-health-agent)
+
+> 昨晚睡了多久？ → 那深睡呢？ → 改查前晚的。
+
+在我开发的睡眠与运动助手「栖步」里，第二问沿用昨晚的日期，改查深睡时长。第三问只改日期，仍然查深睡。
+
+我将数据分析、证据检索和健康教练分别交给三个 Agent，由[编排器](https://github.com/peace040210/personal-health-agent/blob/main/health_agent/orchestrator.py)按问题选择执行顺序。系统独立复算统计结果，逐字核对引文，并在用户确认后将行动计划写入 SQLite。
+
+| 我想验证的问题 | 实验与结果 |
+| --- | --- |
+| [微调能改善意图识别吗？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/intent_experiment/README.md#云端-4b-实验) | 在 140 条新场景合成样本上，Qwen3-4B 经 LoRA 微调后，五类意图准确率从 **89.3% 提升到 96.4%**。 |
+| [检索策略如何自进化？](https://github.com/peace040210/personal-health-agent/blob/main/docs/guide.md#de-skill-离线自进化) | 根据失败轨迹生成候选查询策略，固定检索返回内容逐例回放。合成留出集通过数从 **10/15 提升到 15/15**。 |
+| [重试会重复写入吗？](https://github.com/peace040210/personal-health-agent/blob/main/scripts/qibu_acceptance.mjs) | 用 Playwright 模拟服务端保存成功后响应丢失，验证再次确认后仍只有 **1 条行动记录**。 |
+
+[本地运行](https://github.com/peace040210/personal-health-agent#快速开始) · [架构图](https://github.com/peace040210/personal-health-agent#架构) · [评测与复现](https://github.com/peace040210/personal-health-agent#评测)
+
+栖步内置 365 天合成记录，无需 API 密钥即可体验多轮查询。
