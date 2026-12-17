@@ -15,7 +15,7 @@
 | [哪些请求需要模型判断？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/intent_experiment/README.md#十类中文路由评测) | 固定 LoRA 权重，重构十类意图路由与参数提取。1,031 条中文开发题同题回归，意图准确率从 **63.72% 提升至 95.05%**，触发本地分类器的请求从 **168 条降至 10 条**。 |
 | [微调能改善意图识别吗？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/intent_experiment/README.md#云端-4b-实验) | 在 140 条新场景合成样本上，Qwen3-4B 经 LoRA 微调后，五类意图准确率从 **89.3% 提升到 96.4%**。 |
 | [重排能解决哪些检索错误？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/retrieval_benchmark/README.md) | 在 MedicalRetrieval 的 1,000 道中文开发题上，BM25 加 BGE 重排后，前三命中率从 **32.1% 提升至 38.0%**。剩余 620 道未命中题中，615 道的标注文档未进入候选。 |
-| [怎样筛选新版 Skill？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/skill_benchmark/README.md) | 按论文划分数据，固定检索结果，逐题检查证据位置和退步情况。两项候选均未通过验证。在 295 篇测试论文的 1,046 道题上，单次检索和默认两轮策略分别命中 **392 题和 457 题**。 |
+| [Skill 自进化怎样改进检索？](https://github.com/peace040210/personal-health-agent/blob/main/docs/guide.md#de-skill-离线自进化) | 从失败轨迹学习补查规则和证据排序，评估 **5 代、40 个候选**。在 295 篇公开论文的 1,046 道证据定位题上，前三条摘录命中率从 **43.69% 提升至 51.91%**，修复 103 题、退步 17 题。[评测与消融](https://github.com/peace040210/personal-health-agent/blob/main/experiments/skill_benchmark/README.md) · [工作台截图](https://github.com/peace040210/personal-health-agent/blob/main/docs/demo-evolution.png) |
 | [为什么还要独立复算？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/validation_benchmark/README.md) | 在 338 个重叠窗口中模拟睡眠次日入账和缺测。错用日期后，有 **66 个窗口**的样本数完全正确，组间均值差却正负颠倒。独立复算拦截了这些结果。 |
 | [重试会重复写入吗？](https://github.com/peace040210/personal-health-agent/blob/main/scripts/qibu_acceptance.mjs) | 用 Playwright 模拟服务端保存成功后响应丢失，验证再次确认后仍只有 **1 条行动记录**。 |
 
