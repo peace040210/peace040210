@@ -12,6 +12,7 @@
 
 | 我想验证的问题 | 实验与结果 |
 | --- | --- |
+| [哪些请求需要模型判断？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/intent_experiment/README.md#十类中文路由评测) | 固定 LoRA 权重，重构十类意图路由与参数提取。1,031 条中文开发题同题回归，意图准确率从 **63.72% 提升至 95.05%**，触发本地分类器的请求从 **168 条降至 10 条**。 |
 | [微调能改善意图识别吗？](https://github.com/peace040210/personal-health-agent/blob/main/experiments/intent_experiment/README.md#云端-4b-实验) | 在 140 条新场景合成样本上，Qwen3-4B 经 LoRA 微调后，五类意图准确率从 **89.3% 提升到 96.4%**。 |
 | [检索策略如何自进化？](https://github.com/peace040210/personal-health-agent/blob/main/docs/guide.md#de-skill-离线自进化) | 根据失败轨迹生成候选查询策略，固定检索返回内容逐例回放。合成留出集通过数从 **10/15 提升到 15/15**。 |
 | [重试会重复写入吗？](https://github.com/peace040210/personal-health-agent/blob/main/scripts/qibu_acceptance.mjs) | 用 Playwright 模拟服务端保存成功后响应丢失，验证再次确认后仍只有 **1 条行动记录**。 |
